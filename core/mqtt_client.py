@@ -6,6 +6,7 @@ MQTT 客户端模块
 import asyncio
 import json
 import logging
+import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
@@ -407,13 +408,17 @@ class MqttClientTask:
                 else:
                     tls_params = None
 
+                # 生成唯一的 client_id，避免因重复导致 broker 断开连接
+                client_id = f"{settings.mqtt_client_id}_{uuid.uuid4().hex[:8]}"
+
                 async with MqttClient(
                     hostname=settings.mqtt_broker_host,
                     port=settings.mqtt_broker_port,
                     username=settings.mqtt_username,
                     password=settings.mqtt_password,
                     tls_params=tls_params,
-                    identifier=settings.mqtt_client_id,
+                    identifier=client_id,
+                    keepalive=30,
                 ) as client:
                     logger.info(
                         f"Connected to MQTT broker "
