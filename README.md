@@ -197,3 +197,4 @@ supabase_errors 0
 1. **敏感配置**：请使用 `.env` 文件或环境变量配置敏感信息，不要硬编码
 2. **TLS 加密**：生产环境请启用 MQTT TLS 加密
 3. **密钥保护**：Supabase 密钥请妥善保管，定期轮换
+"# bms-mqtt-ingestor" 
